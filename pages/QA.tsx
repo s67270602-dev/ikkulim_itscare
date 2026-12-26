@@ -54,7 +54,7 @@ const QA: React.FC = () => {
       })}
       <div className="guide-strip">
         <div><h3>더 궁금한 점이 있으신가요?</h3>
-          <p>울산·부산·양산·김해 업소용 제빙기 청소 전문가가 제빙기 위생 관리 기준에 맞춰 안내드립니다.</p>
+          <p>울산·부산·양산·김해·경주 업소용 제빙기 청소 전문가가 제빙기 위생 관리 기준에 맞춰 안내드립니다.</p>
         </div>
         <div className="guide-actions"><a href="tel:15777672">전화 상담</a><BookingLink service="quote">견적 상담 신청 ↗</BookingLink></div>
       </div>

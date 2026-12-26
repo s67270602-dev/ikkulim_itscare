@@ -26,7 +26,7 @@ const Services: React.FC = () => {
           </h1>
           <p className="mx-auto mt-3 max-w-xl break-keep text-sm font-medium leading-relaxed text-gray-600 md:mt-5 md:text-lg">
             기종과 용량별 기준 가격을 안내드립니다.<br className="hidden md:block" />
-            울산·부산·양산·김해 업소용 제빙기 청소 전문 이끌림잇츠케어가<br className="hidden md:block" />
+            울산·부산·양산·김해·경주 업소용 제빙기 청소 전문 이끌림잇츠케어가<br className="hidden md:block" />
             매장 환경과 제빙기 상태를 확인한 뒤 정확한 작업 범위를 상담해 드립니다.
           </p>
         </div>
@@ -99,7 +99,7 @@ const Services: React.FC = () => {
             <p className="text-sm font-black text-[#0069D9]">INCLUDED SERVICE</p>
             <h2 className="mt-2 break-keep text-2xl font-black tracking-tight text-gray-900 md:text-4xl">가격에는 어떤 서비스가<br className="hidden lg:block" /> 포함되나요?</h2>
             <p className="mt-4 inline-flex rounded-full bg-blue-100 px-3 py-1.5 text-sm font-black text-[#0069D9]">9단계 표준 분해·살균 프로세스 (필수 순서)</p>
-            <p className="mt-4 break-keep text-[15px] font-medium leading-relaxed text-gray-600 md:text-lg">울산 제빙기 청소, 부산 제빙기 청소, 양산 제빙기 청소, 김해 제빙기 청소가 필요한 매장을 대상으로 9단계 표준 순서에 따라 내부 위생 관리를 진행합니다.</p>
+            <p className="mt-4 break-keep text-[15px] font-medium leading-relaxed text-gray-600 md:text-lg">울산 제빙기 청소, 부산 제빙기 청소, 양산 제빙기 청소, 김해 제빙기 청소, 경주 제빙기 청소가 필요한 매장을 대상으로 9단계 표준 순서에 따라 내부 위생 관리를 진행합니다.</p>
             <QuoteButton label="제빙기 예약 신청" className="mt-7 bg-[#0069D9] px-6 py-3.5 text-sm text-white shadow-lg shadow-blue-200 hover:bg-[#0057B5]" />
           </div>
           <div className="grid grid-cols-3 gap-2.5 md:gap-3">
@@ -138,7 +138,7 @@ const Services: React.FC = () => {
           <div>
             <p className="text-sm font-black text-blue-200">FREE CONSULTATION</p>
             <h2 className="mt-2 break-keep text-2xl font-black text-white md:text-3xl">제빙기 종류가 헷갈리시나요?</h2>
-            <p className="mt-2 break-keep text-sm font-medium leading-relaxed text-blue-100 md:text-base">울산·부산·양산·김해 업소용 제빙기 청소 견적이 필요하시면 제품과 방문 정보를 입력해 주세요.</p>
+            <p className="mt-2 break-keep text-sm font-medium leading-relaxed text-blue-100 md:text-base">울산·부산·양산·김해·경주 업소용 제빙기 청소 견적이 필요하시면 제품과 방문 정보를 입력해 주세요.</p>
           </div>
           <QuoteButton label="가격 확인 및 예약" className="w-full bg-white px-7 py-4 text-sm text-[#0069D9] shadow-lg hover:bg-blue-50 md:w-auto" />
         </div>

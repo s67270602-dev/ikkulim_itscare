@@ -120,6 +120,22 @@ const Header: React.FC = () => {
   );
 };
 
+function BlogBanner() {
+  return (
+    <aside className="blog-banner" aria-label="울산 네이버 블로그">
+      <a className="wrap" href="https://blog.naver.com/itscare77" target="_blank" rel="noopener noreferrer">
+        <div>
+          <span className="blog-brand">NAVER BLOG</span>
+          <h2>실제 제빙기 청소 현장이 궁금하신가요?</h2>
+          <p>이끌림잇츠케어 울산 공식 네이버 블로그에서 작업 과정과 세척 전후 사진을 확인해 보세요.</p>
+          <strong><b aria-hidden="true">N</b> 울산 네이버 블로그 바로가기 <span aria-hidden="true">↗</span></strong>
+        </div>
+        <img src="/media/hygiene-field.webp" loading="lazy" alt="" />
+      </a>
+    </aside>
+  )
+}
+
 const Footer: React.FC = () => {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
 
@@ -134,58 +150,11 @@ const Footer: React.FC = () => {
               <i className="fas fa-snowflake text-[#0069D9]"></i>
               이끌림잇츠케어
             </h3>
-            <p className="text-xs md:text-sm leading-relaxed text-gray-500 break-keep">
-              울산 전 지역 업소용 제빙기 청소 · 부산·양산·김해는 방문 상담 후 진행합니다.<br className="hidden md:block" />
+            <p className="text-xs md:text-sm leading-relaxed text-gray-400 break-keep">
+              <strong className="text-white">울산 전 지역 업소용 제빙기 청소</strong><br />
+              부산·양산·김해·경주는 일정 상담 후 방문합니다.<br />
               카페, 맥주전문점, 기업체, 학교, 관공서 등에서 사용되는 제빙기 내부 상태를 기준으로 점검과 세척 중심의 위생 관리를 진행합니다.
             </p>
-
-            {/* ✅ Social Icons: 울산 블로그 + 부산 블로그 + 카카오 / 아이콘 아래 지역 표기 */}
-            <div className="flex items-center justify-center md:justify-start gap-4 pt-2">
-              {/* 울산 블로그 */}
-              <div className="flex flex-col items-center gap-1">
-                <a
-                  href="https://blog.naver.com/itscare77"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-full bg-[#03C75A] flex items-center justify-center text-white shadow-md hover:-translate-y-1 transition-transform group"
-                  title="네이버 블로그 (울산)"
-                  aria-label="네이버 블로그 울산"
-                >
-                  <span className="font-black text-sm group-hover:scale-110 transition-transform">N</span>
-                </a>
-                <span className="text-[11px] text-gray-400 font-bold">울산</span>
-              </div>
-
-              {/* 부산 블로그 */}
-              <div className="flex flex-col items-center gap-1">
-                <a
-                  href="https://blog.naver.com/itscare88"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-full bg-[#03C75A] flex items-center justify-center text-white shadow-md hover:-translate-y-1 transition-transform group"
-                  title="네이버 블로그 (부산)"
-                  aria-label="네이버 블로그 부산"
-                >
-                  <span className="font-black text-sm group-hover:scale-110 transition-transform">N</span>
-                </a>
-                <span className="text-[11px] text-gray-400 font-bold">부산</span>
-              </div>
-
-              {/* 카카오 채널 */}
-              <div className="flex flex-col items-center gap-1">
-                <a
-                  href="https://pf.kakao.com/_Azgyn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-full bg-[#FAE100] flex items-center justify-center text-[#3B1E1E] shadow-md hover:-translate-y-1 transition-transform group"
-                  title="카카오톡 채널"
-                  aria-label="카카오톡 채널"
-                >
-                  <i className="fas fa-comment text-lg group-hover:scale-110 transition-transform"></i>
-                </a>
-                <span className="text-[11px] text-gray-400 font-bold">채널</span>
-              </div>
-            </div>
           </div>
 
           {/* Contact Center */}
@@ -194,12 +163,19 @@ const Footer: React.FC = () => {
               <span className="text-[10px] md:text-xs font-bold text-[#0069D9] uppercase tracking-wider">Customer Center</span>
               <a href="tel:1577-7672" className="text-2xl md:text-3xl font-black text-white hover:text-[#0069D9] transition-colors tracking-tight">
                 1577-7672
-              </a><a className="block mt-2 text-white" href="tel:01077118950">빠른 상담 010-7711-8950</a><BookingLink className="block mt-3 text-cyan-200">제빙기 온라인 예약 ↗</BookingLink><div className="mt-3 flex gap-4"><a href="https://www.instagram.com/itscare.clean/">인스타그램</a><a href="https://www.youtube.com/@이끌림잇츠케어">유튜브</a></div>
+              </a>
+              <a className="block mt-2 text-white" href="tel:01077118950">빠른 상담 010-7711-8950</a>
+              <BookingLink className="block mt-3 text-cyan-200">제빙기 온라인 예약 ↗</BookingLink>
+              <div className="mt-3 flex flex-wrap justify-center gap-4 text-sm text-gray-300">
+                <a href="https://pf.kakao.com/_Azgyn" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>
+                <a href="https://www.instagram.com/itscare.clean/">인스타그램</a>
+                <a href="https://www.youtube.com/@이끌림잇츠케어">유튜브</a>
+              </div>
             </div>
-            <p className="text-xs md:text-sm text-gray-500 leading-relaxed break-keep">
+            <p className="text-xs md:text-sm text-gray-400 leading-relaxed break-keep">
               운영시간 : 09:00 - 22:00 (연중무휴)<br />
-              울산광역시 동구 동진5길62 <span className="hidden md:inline">/</span><br className="md:hidden" />
-              부산광역시 사하구 오작로184번길32 <span className="hidden md:inline">/</span><br className="md:hidden" />
+              울산 본사 · 울산광역시 동구 동진5길62<br />
+              부산광역시 사하구 오작로184번길32<br />
               부산광역시 사하구 다대로 142번길106 1층
             </p>
           </div>
@@ -207,15 +183,17 @@ const Footer: React.FC = () => {
 
         {/* Service Area Info */}
         <div className="flex flex-col items-center md:items-start gap-2 pb-8 mb-8 border-b border-gray-800">
-          <span className="text-[11px] font-bold text-gray-600 uppercase tracking-wider">서비스 지역 안내</span>
-          <div className="text-[13px] md:text-sm text-gray-500 font-medium flex flex-wrap justify-center md:justify-start gap-x-3 gap-y-1">
+          <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">서비스 지역 안내</span>
+          <div className="text-[13px] md:text-sm text-gray-400 font-medium flex flex-wrap justify-center md:justify-start gap-x-3 gap-y-1">
             <Link to="/service-area" className="hover:text-gray-300 transition-colors">울산 제빙기 청소</Link>
-            <span className="text-gray-700">|</span>
+            <span aria-hidden="true" className="hidden md:inline text-gray-700">|</span>
             <Link to="/service-area" className="hover:text-gray-300 transition-colors">부산 제빙기 청소</Link>
-            <span className="text-gray-700">|</span>
+            <span aria-hidden="true" className="hidden md:inline text-gray-700">|</span>
             <Link to="/service-area" className="hover:text-gray-300 transition-colors">양산 제빙기 청소</Link>
-            <span className="text-gray-700">|</span>
+            <span aria-hidden="true" className="hidden md:inline text-gray-700">|</span>
             <Link to="/service-area" className="hover:text-gray-300 transition-colors">김해 제빙기 청소</Link>
+            <span aria-hidden="true" className="hidden md:inline text-gray-700">|</span>
+            <Link to="/service-area" className="hover:text-gray-300 transition-colors">경주 제빙기 청소</Link>
           </div>
         </div>
 
@@ -226,10 +204,6 @@ const Footer: React.FC = () => {
             <Link to="/services" className="hover:text-white transition-colors">서비스 소개</Link>
             <span className="text-gray-700">|</span>
             <button onClick={() => setIsPrivacyOpen(true)} className="hover:text-white transition-colors">개인정보처리방침</button>
-            <span className="text-gray-700">|</span>
-            <a href="https://blog.naver.com/itscare77" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">울산 블로그</a>
-            <span className="text-gray-700">|</span>
-            <a href="https://blog.naver.com/itscare88" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">부산 블로그</a>
             <span className="text-gray-700">|</span>
             <Link to="/contact" className="hover:text-white transition-colors">견적문의</Link>
           </div>
@@ -315,6 +289,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <Header />
       {tip && <div className="ice-tip" role="status">←　좌우로 밀어 다른 메뉴 보기　→</div>}
       <main ref={main} className="flex-grow">{children}</main>
+      <BlogBanner />
       <Footer />
       <nav aria-label="채팅 상담" className="chats">
         <a href="https://pf.kakao.com/_Azgyn/chat" aria-label="카카오톡 채팅 상담" target="_blank" rel="noopener noreferrer" title="카카오톡 상담">

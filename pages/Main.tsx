@@ -81,7 +81,7 @@ export default function Main(){
         <div className="container mx-auto px-5 md:px-6 max-w-[1200px]">
           <div className="text-center mb-10 md:mb-16">
             <h2 className="text-2xl md:text-4xl font-black text-gray-900 mb-3 break-keep leading-tight">
-              울산·부산·양산·김해 업소용 제빙기 청소 <span className="text-[#0069D9]">실제 이용 후기</span>
+              업소용 제빙기 청소 <span className="text-[#0069D9]">실제 이용 후기</span>
             </h2>
             <p className="text-gray-500 text-[15px] md:text-base">
               직접 경험하신 사장님들의 생생한 후기입니다.
@@ -91,12 +91,12 @@ export default function Main(){
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {[
               {
-                text: "얼음에서 나던 냄새가 싹 사라졌어요. 손님들이 얼음이 더 투명해졌다고 좋아하십니다.",
-                author: "해운대 A 카페 사장님"
-              },
-              {
                 text: "여름철 위생 점검 걱정이 컸는데, 정기 관리 덕분에 마음 편하게 장사합니다.",
                 author: "울산 삼산 B 호프 사장님"
+              },
+              {
+                text: "얼음에서 나던 냄새가 싹 사라졌어요. 손님들이 얼음이 더 투명해졌다고 좋아하십니다.",
+                author: "해운대 A 카페 사장님"
               },
               {
                 text: "기사님이 정말 꼼꼼하게 분해해서 청소해주시는 걸 보고 믿음이 갔습니다.",
@@ -128,7 +128,7 @@ export default function Main(){
           </div>
         </div>
       </section>
- <section className="deep"><div className="wrap blockIce"><small>방문 지역과 예약</small><h2>울산 전 지역 방문<br/>부산·양산·김해는 일정 상담 후 방문</h2>
+ <section className="deep"><div className="wrap blockIce"><small>방문 지역과 예약</small><h2>울산 전 지역 방문<br/><span className="visit-consult">부산·양산·김해·경주는 일정 상담 후 방문</span></h2>
  <p>이끌림잇츠케어는 업소용 제빙기 내부를 분해 점검하고 세척과 소독을 진행합니다. 예약 신청 후 담당자와 일정을 협의하고 확정 안내 문자를 받으면 예약이 확정됩니다.</p>
  <div className="actions"><BookingLink>제빙기 예약 신청 ↗</BookingLink><Link to="/contact">견적 문의</Link></div>
  <nav><Link to="/service-area">방문 가능 지역</Link><Link to="/qa">자주 묻는 질문</Link><a href="tel:15777672">1577-7672</a></nav>

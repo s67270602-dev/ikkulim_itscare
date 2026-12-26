@@ -9,7 +9,7 @@ export default function Contact() {
         <div>
           <small>견적 문의</small>
           <h1>업소용 제빙기 청소<br/> 간편 견적 &amp; 예약 문의</h1>
-          <p>울산 전 지역 방문 · 부산·양산·김해는 일정 상담 후 방문</p>
+          <p>울산 전 지역 방문 · 부산·양산·김해·경주는 일정 상담 후 방문</p>
           <BookingLink className="guide-primary" service="quote">간편 견적 상담 신청 <span aria-hidden="true">↗</span></BookingLink>
           <p className="guide-note">상담 내용을 남겨 주시면 담당자가 확인 후 연락드립니다.</p>
         </div>

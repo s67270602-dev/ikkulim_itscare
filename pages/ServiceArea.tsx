@@ -36,22 +36,31 @@ const ServiceArea: React.FC = () => {
       <div className="wrap">
         <small>방문 안내</small>
         <h1>서비스 지역</h1>
-        <p>울산 전 지역에 방문하며 부산·양산·김해는 일정을 상담한 후 방문합니다.</p>
+        <p>울산 전 지역에 방문합니다.<br/>부산·양산·김해·경주는 일정 상담 후 방문합니다.</p>
       </div>
     </section>
     <section className="wrap guide-section">
       <h2>지역별 제빙기 청소 안내</h2>
-      <p>지역별 페이지에서 해당 지역 기준으로 업소용 제빙기 위생 관리 내용을 확인하실 수 있습니다.</p>
+      <p>지역을 선택해 방문 안내를 확인하거나 견적 상담을 신청하세요.</p>
       <div className="area-grid">
-        {regions.map(r => <Link key={r.id} to={r.to}>
+        {regions.map(r => <Link key={r.id} to={r.to} className={r.id === 'ulsan' ? 'area-hq' : undefined}>
           <img loading="lazy" src={'/media/area-'+r.id+'.webp'} alt="" />
           <div>
-            <span>{r.id === 'ulsan' ? '전 지역 방문' : '일정 상담 후 방문'}</span>
+            <span>{r.id === 'ulsan' ? '울산 본사 · 전 지역 방문' : '일정 상담 후 방문'}</span>
             <h3>{r.label}</h3>
             <p>{r.desc}</p>
             <b>상세 안내 <span aria-hidden="true">→</span></b>
           </div>
         </Link>)}
+        <BookingLink service="quote">
+          <img loading="lazy" src="/media/brush.webp" alt="" />
+          <div>
+            <span>일정 상담 후 방문</span>
+            <h3>경주 제빙기 청소</h3>
+            <p>매장 위치와 희망 일정을 알려주시면 방문 가능 시간을 안내해 드립니다.</p>
+            <b>견적 상담 <span aria-hidden="true">↗</span></b>
+          </div>
+        </BookingLink>
       </div>
       <div className="guide-strip">
         <div><h3>방문 일정을 먼저 확인하고 싶으신가요?</h3><p>매장 위치와 희망 시간대를 알려주세요.</p></div>
