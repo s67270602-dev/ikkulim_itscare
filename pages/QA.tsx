@@ -1,6 +1,6 @@
-
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+
+import BookingLink from '../components/BookingLink';
 
 const QA: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(0); // 첫 번째 항목 열어두기
@@ -33,96 +33,32 @@ const QA: React.FC = () => {
     }
   ];
 
-  return (
-    <div className="pt-[60px] md:pt-[80px] min-h-screen bg-white font-pretendard">
-      <section className="py-10 md:py-24">
-        <div className="container mx-auto px-5 max-w-[800px]">
-          
-          {/* Header Title */}
-          <div className="text-center mb-8 md:mb-16">
-            <span className="text-[#0069D9] font-black text-xs md:text-sm mb-2 md:mb-3 block uppercase tracking-widest">FAQ</span>
-            <h1 className="text-2xl md:text-5xl font-black text-gray-900 mb-3 md:mb-4 tracking-tight break-keep">업소용 제빙기 청소 자주 묻는 질문</h1>
-            <p className="text-gray-500 text-xs md:text-lg italic break-keep font-medium leading-relaxed">
-              궁금하신 점들을 모아 정리했습니다. 더 상세한 상담은 1577-7672로 전화주세요.
-            </p>
-          </div>
-
-          {/* Accordion List */}
-          <div className="space-y-3 md:space-y-4">
-            {faqs.map((faq, idx) => (
-              <div 
-                key={idx} 
-                className={`bg-white rounded-xl md:rounded-2xl border transition-all duration-300 overflow-hidden ${
-                  activeIndex === idx 
-                    ? 'border-[#0069D9] shadow-lg ring-1 ring-[#0069D9]/20' 
-                    : 'border-gray-100 shadow-sm hover:border-gray-300'
-                }`}
-              >
-                <button 
-                  onClick={() => setActiveIndex(activeIndex === idx ? null : idx)}
-                  className="w-full text-left p-5 md:p-8 flex justify-between items-start md:items-center gap-3 md:gap-4 bg-white"
-                >
-                  <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 flex-1">
-                    <span className={`px-2 py-1 md:px-2.5 rounded text-[10px] md:text-xs font-black uppercase tracking-wide shrink-0 self-start md:self-auto w-fit ${
-                      activeIndex === idx 
-                        ? 'bg-[#0069D9] text-white' 
-                        : 'bg-blue-50 text-[#0069D9]'
-                    }`}>
-                      {faq.category}
-                    </span>
-                    <span className={`font-bold text-[17px] md:text-xl break-keep transition-colors leading-tight ${
-                      activeIndex === idx ? 'text-[#0069D9]' : 'text-gray-900'
-                    }`}>
-                      {faq.question}
-                    </span>
-                  </div>
-                  <div className={`w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
-                    activeIndex === idx ? 'bg-[#0069D9] rotate-180' : 'bg-gray-100'
-                  }`}>
-                    <i className={`fas fa-chevron-down text-xs md:text-sm ${
-                      activeIndex === idx ? 'text-white' : 'text-gray-400'
-                    }`}></i>
-                  </div>
-                </button>
-                
-                <div 
-                  className={`transition-all duration-300 ease-in-out ${
-                    activeIndex === idx ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
-                  }`}
-                >
-                  <div className="px-5 md:px-8 pb-6 md:pb-8 text-gray-600 text-[13px] md:text-base leading-relaxed md:leading-8 break-keep">
-                     {faq.answer}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Bottom CTA (Dark Box) */}
-          <div className="mt-12 md:mt-20 bg-[#111827] rounded-2xl md:rounded-[2rem] p-6 md:p-16 text-center text-white relative overflow-hidden shadow-2xl">
-             {/* Decoration */}
-             <div className="absolute top-0 right-0 w-64 h-64 bg-[#0069D9] opacity-10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#FF7E00] opacity-10 rounded-full blur-3xl -ml-20 -mb-20"></div>
-
-             <div className="relative z-10">
-                <h3 className="text-xl md:text-3xl font-black mb-3 md:mb-4 tracking-tight">더 궁금한 점이 있으신가요?</h3>
-                <p className="text-gray-400 text-xs md:text-base mb-8 md:mb-10 break-keep font-medium leading-relaxed">
-                  울산·부산·양산·김해 업소용 제빙기 청소 전문가가<br className="md:hidden"/> 제빙기 위생 관리 기준에 맞춰 안내드립니다.
-                </p>
-                <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
-                    <a href="tel:1577-7672" className="bg-[#0069D9] hover:bg-[#005bb5] text-white px-6 py-3.5 md:px-8 md:py-4 rounded-xl font-black shadow-lg hover:shadow-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-sm md:text-base">
-                       <i className="fas fa-phone-alt"></i> 1577-7672
-                    </a>
-                    <Link to="/contact" className="bg-white hover:bg-gray-50 text-gray-900 px-6 py-3.5 md:px-8 md:py-4 rounded-xl font-black shadow-lg hover:shadow-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-sm md:text-base">
-                       <i className="fas fa-paper-plane text-[#0069D9]"></i> 견적 문의하기
-                    </Link>
-                </div>
-             </div>
-          </div>
+  return <div className="guide faq-page">
+    <section className="guide-top">
+      <div className="wrap">
+        <small>FAQ</small>
+        <h1>업소용 제빙기 청소 자주 묻는 질문</h1>
+        <p>궁금하신 점들을 모아 정리했습니다. 더 상세한 상담은 <a href="tel:15777672">1577-7672</a>로 전화주세요.</p>
+      </div>
+    </section>
+    <section className="wrap guide-section">
+      {faqs.map(({question,answer,category},i) => {
+        const active=activeIndex===i
+      return <article className="guide-faq" key={question}>
+          <h2><button type="button" aria-expanded={active} aria-controls={'answer-'+i}
+            onClick={()=>setActiveIndex(active ? null : i)}>
+            <span>{category}</span>{question}<b aria-hidden="true">{active?'−':'+'}</b>
+          </button></h2>
+          <p hidden={!active} id={'answer-'+i}>{answer}</p>
+        </article>
+      })}
+      <div className="guide-strip">
+        <div><h3>더 궁금한 점이 있으신가요?</h3>
+          <p>울산·부산·양산·김해 업소용 제빙기 청소 전문가가 제빙기 위생 관리 기준에 맞춰 안내드립니다.</p>
         </div>
-      </section>
-    </div>
-  );
-};
-
-export default QA;
+        <div className="guide-actions"><a href="tel:15777672">전화 상담</a><BookingLink service="quote">견적 상담 신청 ↗</BookingLink></div>
+      </div>
+    </section>
+  </div>
+}
+export default QA

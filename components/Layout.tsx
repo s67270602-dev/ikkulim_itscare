@@ -1,4 +1,6 @@
 import BookingLink from '../components/BookingLink'
+import { usePageSwipe } from './usePageSwipe'
+import '../pages/Guide.css'
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../constants';
@@ -6,6 +8,8 @@ import { NAV_LINKS } from '../constants';
 const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const current = NAV_LINKS.find(item => item.path !== "/" && item.path === location.pathname);
+  React.useEffect(() => setIsMobileMenuOpen(false), [location.pathname]);
 
   return (
     <header className="fixed w-full z-50 bg-white border-b border-gray-100 h-[60px] md:h-[80px] flex items-center font-pretendard transition-all shadow-sm">
@@ -23,7 +27,7 @@ const Header: React.FC = () => {
           </Link>
 
           {/* ✅ 모바일에서 로고 옆에 항상 보이는 '야간 작업 가능' (전화 연결) */}
-          <a
+          {current ? <button className="ice-current lg:hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label={current.label + ", 전체 메뉴"}>{current.label}</button> : <a
             href="tel:1577-7672"
             className="lg:hidden inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-[12px] font-extrabold text-orange-700 shadow-sm active:scale-[0.99] transition-transform whitespace-nowrap"
             aria-label="영업 종료 후 야간 작업 가능 1577-7672 전화 연결"
@@ -31,7 +35,7 @@ const Header: React.FC = () => {
           >
             <span className="inline-block h-2 w-2 rounded-full bg-orange-500" />
             야간 작업 가능
-          </a>
+          </a>}
         </div>
 
         {/* Desktop Nav */}
@@ -72,6 +76,7 @@ const Header: React.FC = () => {
         <button
           className="lg:hidden text-2xl p-2 text-gray-900 transition-colors shrink-0"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-expanded={isMobileMenuOpen}
           aria-label="모바일 메뉴 열기/닫기"
         >
           <i className={`fas ${isMobileMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
@@ -80,7 +85,7 @@ const Header: React.FC = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white w-full absolute top-full left-0 shadow-2xl border-t border-gray-100 animate-slide-down">
+        <div className="ice-mobile-panel lg:hidden bg-white w-full absolute top-full left-0 shadow-2xl border-t border-gray-100 animate-slide-down">
           <div className="flex flex-col p-5 sm:p-6 space-y-3">
             {NAV_LINKS.map((link) => (
               <Link
@@ -233,7 +238,7 @@ const Footer: React.FC = () => {
 
       {/* Privacy Policy Modal */}
       {isPrivacyOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onClick={() => setIsPrivacyOpen(false)}>
+        <div role="dialog" aria-modal="true" aria-label="개인정보처리방침" className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onClick={() => setIsPrivacyOpen(false)}>
           <div className="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl animate-fade-in relative" onClick={(e) => e.stopPropagation()}>
             {/* Header */}
             <div className="p-5 md:p-6 border-b flex justify-between items-center bg-gray-50 rounded-t-2xl">
@@ -304,10 +309,12 @@ const Footer: React.FC = () => {
 };
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const {main,tip} = usePageSwipe()
   return (
     <div className="min-h-screen flex flex-col font-pretendard bg-white">
       <Header />
-      <main className="flex-grow">{children}</main>
+      {tip && <div className="ice-tip" role="status">←　좌우로 밀어 다른 메뉴 보기　→</div>}
+      <main ref={main} className="flex-grow">{children}</main>
       <Footer />
       <nav aria-label="채팅 상담" className="chats">
         <a href="https://pf.kakao.com/_Azgyn/chat" aria-label="카카오톡 채팅 상담" target="_blank" rel="noopener noreferrer" title="카카오톡 상담">

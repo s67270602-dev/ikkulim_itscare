@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import BookingLink from '../components/BookingLink';
 
 const ServiceArea: React.FC = () => {
   const regions = [
@@ -29,68 +30,34 @@ const ServiceArea: React.FC = () => {
     },
   ] as const;
 
-  return (
-    <div className="pt-[60px] md:pt-[80px] font-pretendard min-h-screen bg-white">
-      {/* Header */}
-      <section className="bg-[#111827] py-16 md:py-24 text-center relative overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-20">
-          <img
-            src="/media/inside.webp"
-            alt=""
-            className="w-full h-full object-cover"
-            loading="lazy"
-          />
-        </div>
-        <div className="container mx-auto px-5 relative z-10">
-          <h1 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight">서비스 지역</h1>
-          <p className="text-gray-400 text-sm md:text-lg">
-            울산 전 지역에 방문하며 부산·양산·김해는 일정을 상담한 후 방문합니다.
-          </p>
-        </div>
-      </section>
-
-      {/* Region Hub */}
-      <section className="py-10 md:py-16">
-        <div className="container mx-auto px-5 md:px-6 max-w-[1000px]">
-          <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-6">
-            지역별 제빙기 청소 안내
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            {regions.map((r) => (
-              <Link
-                key={r.id}
-                to={r.to}
-                className="group border border-gray-200 rounded-2xl p-6 hover:border-[#0069D9] hover:shadow-lg transition-all bg-white"
-                aria-label={`${r.label} 페이지로 이동`}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="text-xl md:text-2xl font-black text-gray-900 group-hover:text-[#0069D9]">
-                    {r.label}
-                  </div>
-                  <div className="text-[#0069D9] font-black">→</div>
-                </div>
-                <p className="text-gray-600 mt-3 leading-relaxed font-medium">
-                  {r.desc}
-                </p>
-                <p className="text-sm text-gray-400 mt-4">
-                  클릭하면 {r.label} 전용 페이지로 이동합니다.
-                </p>
-              </Link>
-            ))}
+  return <div className="guide area-page">
+    <section className="area-hero">
+      <img src="/media/inside.webp" alt="" />
+      <div className="wrap">
+        <small>방문 안내</small>
+        <h1>서비스 지역</h1>
+        <p>울산 전 지역에 방문하며 부산·양산·김해는 일정을 상담한 후 방문합니다.</p>
+      </div>
+    </section>
+    <section className="wrap guide-section">
+      <h2>지역별 제빙기 청소 안내</h2>
+      <p>지역별 페이지에서 해당 지역 기준으로 업소용 제빙기 위생 관리 내용을 확인하실 수 있습니다.</p>
+      <div className="area-grid">
+        {regions.map(r => <Link key={r.id} to={r.to}>
+          <img loading="lazy" src={'/media/area-'+r.id+'.webp'} alt="" />
+          <div>
+            <span>{r.id === 'ulsan' ? '전 지역 방문' : '일정 상담 후 방문'}</span>
+            <h3>{r.label}</h3>
+            <p>{r.desc}</p>
+            <b>상세 안내 <span aria-hidden="true">→</span></b>
           </div>
-
-          {/* 보조 안내 */}
-          <div className="mt-10 bg-gray-50 border border-gray-200 rounded-2xl p-6 md:p-8">
-            <h3 className="text-lg md:text-xl font-black text-gray-900 mb-3">안내</h3>
-            <p className="text-gray-700 leading-relaxed font-medium">
-              지역별 페이지에서 해당 지역 기준으로 업소용 제빙기 위생 관리 내용을 확인하실 수 있습니다.
-            </p>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-};
-
-export default ServiceArea;
+        </Link>)}
+      </div>
+      <div className="guide-strip">
+        <div><h3>방문 일정을 먼저 확인하고 싶으신가요?</h3><p>매장 위치와 희망 시간대를 알려주세요.</p></div>
+        <BookingLink className="guide-primary" service="quote">견적 상담 신청 ↗</BookingLink>
+      </div>
+    </section>
+  </div>
+}
+export default ServiceArea
