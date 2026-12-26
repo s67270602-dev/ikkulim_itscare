@@ -1,179 +1,163 @@
+import React, { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import BookingLink from '../components/BookingLink'
+import './Process.css'
 
-import React from 'react';
+const parts = [
+  ['plate', '제빙판', '얼음이 만들어지는 격자 사이', '각 칸의 모서리에 쌓인 물때와 얼룩을 살펴보세요.'],
+  ['pipe', '분사관', '물이 나오는 작은 구멍', '분사구 주변과 관 안쪽에 이물질이 끼어 있는지 확인하세요.'],
+  ['bin', '얼음 저장고', '얼음에 가려지는 벽면과 바닥', '얼음을 비운 뒤 안쪽 벽과 바닥이 만나는 틈까지 살펴보세요.'],
+]
 
-const Process: React.FC = () => {
-  return (
-    <div className="pt-[60px] md:pt-[80px] font-pretendard">
-      {/* 1. Header Section */}
-      <section className="py-10 md:py-20 bg-white border-b border-gray-100">
-        <div className="container mx-auto px-5 md:px-6 max-w-[1200px]">
-          <h1 className="text-2xl md:text-4xl font-black text-gray-900 mb-4 md:mb-3 leading-tight tracking-tight">왜 업소용 제빙기 위생관리가 필수일까요?</h1>
-          <p className="text-gray-600 text-[15px] md:text-lg break-keep leading-7 md:leading-relaxed">
-            얼음은 음료와 함께 직접 제공되는 만큼, 제빙기 내부 위생관리는 매장 신뢰와 직결됩니다. 겉으로 보이지 않는 내부 상태를 기준으로 점검·세척 기준을 확인해보세요.
-          </p>
-        </div>
-      </section>
+const checks = [
+  '얼음에서 불쾌한 냄새가 난다.',
+  '얼음이 탁하거나 투명도가 떨어진다.',
+  '얼음에 미세한 이물감이 느껴진다.',
+  '제빙기 내부 벽면에 물때나 슬라임이 보인다.',
+  '최근 3개월 이상 내부 점검을 하지 않았다.',
+]
 
-      {/* 2. Main Content Grid */}
-      <section className="py-10 md:py-20 bg-white">
-        <div className="container mx-auto px-5 md:px-6 max-w-[1200px]">
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
-            
-            {/* Left Column: Chart */}
-            <div className="lg:w-1/2">
-              <div className="flex items-center gap-2 mb-4 md:mb-6">
-                <i className="fas fa-microscope text-[#0069D9] text-xl md:text-2xl"></i>
-                <h2 className="text-xl md:text-2xl font-bold text-gray-900 tracking-tight">시간 경과에 따른 세균 번식률</h2>
-              </div>
-              
-              <div className="bg-white border border-gray-100 rounded-xl p-5 md:p-8 shadow-sm h-auto relative">
-                 <div className="relative h-[220px] md:h-[300px] w-full pl-10 pr-2 pb-8">
-                    
-                    {/* Y-axis Label Title */}
-                    <div className="absolute top-1/2 -left-3 -translate-y-1/2 -rotate-90 text-xs text-gray-500 font-bold tracking-tight whitespace-nowrap">세균 수 (RLU)</div>
+function GuideFilm() {
+  const video = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const title = '제빙기 위생 점검과 부위별 관리 방법'
+  async function play() {
+    const player = video.current!
+    // Pick the appropriate file at playback time if the viewport has changed.
+    player.load()
+    setStarted(true)
+    try {
+      await player.play()
+      player.focus({ preventScroll: true })
+    } catch {
+      if (player.error || player.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) setFailed(true)
+    }
+  }
 
-                    {/* Chart Container */}
-                    <div className="relative w-full h-full border-l border-b border-gray-400">
-                       
-                       {/* Y-Axis Values */}
-                       <div className="absolute -left-12 top-0 h-full flex flex-col justify-between text-xs text-gray-500 font-medium text-right w-10">
-                          <span className="-translate-y-1/2">6000</span>
-                          <span className="-translate-y-1/2">4500</span>
-                          <span className="-translate-y-1/2">3000</span>
-                          <span className="-translate-y-1/2">1500</span>
-                          <span className="translate-y-1/2">0</span>
-                       </div>
-
-                       {/* Grid Background */}
-                       <div className="absolute inset-0 w-full h-full flex flex-col justify-between pointer-events-none">
-                          <div className="w-full border-t border-dashed border-gray-200 h-0"></div>
-                          <div className="w-full border-t border-dashed border-gray-200 h-0"></div>
-                          <div className="w-full border-t border-dashed border-gray-200 h-0"></div>
-                          <div className="w-full border-t border-dashed border-gray-200 h-0"></div>
-                          <div className="w-full border-t border-transparent h-0"></div> {/* Bottom aligned with border-b */}
-                       </div>
-                       
-                       {/* Vertical Grid Lines */}
-                        <div className="absolute inset-0 w-full h-full flex pointer-events-none">
-                            <div className="flex-1 border-r border-dashed border-gray-200 h-full"></div>
-                            <div className="flex-1 border-r border-dashed border-gray-200 h-full"></div>
-                            <div className="flex-1 border-r border-dashed border-gray-200 h-full"></div>
-                            <div className="flex-1 h-full"></div>
-                        </div>
-
-                       {/* Bars */}
-                        <div className="absolute inset-0 w-full h-full flex items-end">
-                            {/* Item 1 */}
-                            <div className="flex-1 flex justify-center items-end h-full group relative">
-                                <div className="w-8 md:w-16 bg-[#FF7E00] h-[0.5%] transition-all duration-1000"></div>
-                                <div className="absolute -bottom-8 text-[11px] md:text-sm text-gray-600 font-medium whitespace-nowrap">청소 직후</div>
-                            </div>
-                            {/* Item 2 */}
-                            <div className="flex-1 flex justify-center items-end h-full group relative">
-                                <div className="w-8 md:w-16 bg-[#FF7E00] h-[5%] transition-all duration-1000 delay-100"></div>
-                                <div className="absolute -bottom-8 text-[11px] md:text-sm text-gray-600 font-medium whitespace-nowrap">1개월 후</div>
-                            </div>
-                            {/* Item 3 */}
-                            <div className="flex-1 flex justify-center items-end h-full group relative">
-                                <div className="w-8 md:w-16 bg-[#FF7E00] h-[20%] transition-all duration-1000 delay-200"></div>
-                                <div className="absolute -bottom-8 text-[11px] md:text-sm text-gray-600 font-medium whitespace-nowrap">3개월 후</div>
-                            </div>
-                            {/* Item 4 */}
-                            <div className="flex-1 flex justify-center items-end h-full group relative">
-                                <div className="w-8 md:w-16 bg-[#FF7E00] h-[83%] transition-all duration-1000 delay-300"></div>
-                                <div className="absolute -bottom-8 text-[11px] md:text-sm text-gray-900 font-bold whitespace-nowrap">6개월 후</div>
-                            </div>
-                        </div>
-                    </div>
-                 </div>
-
-                 {/* Legend */}
-                 <div className="flex flex-col items-center justify-center mt-10 md:mt-12">
-                     <div className="flex items-center gap-2 mb-2">
-                        <div className="w-3 h-3 bg-[#FF7E00]"></div>
-                        <span className="text-sm text-[#FF7E00] font-bold">세균 수치</span>
-                     </div>
-                     <p className="text-xs text-gray-500 mt-2 text-center leading-relaxed break-keep">
-                        ※ 사용 환경(수질, 사용량, 내부 습도)에 따라 오염 누적 속도는 달라질 수 있습니다. 중요한 것은 ‘겉면’이 아니라 ‘내부 상태’입니다.
-                     </p>
-                 </div>
-              </div>
-            </div>
-
-            {/* Right Column: Info & Checklist */}
-            <div className="lg:w-1/2">
-              <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-3 md:mb-4 tracking-tight">식중독의 원인이 되는 얼음</h2>
-              <p className="text-gray-600 leading-7 md:leading-relaxed mb-8 md:mb-8 text-[15px] md:text-base break-keep">
-                식품의약품안전처 조사 결과, 위생 관리가 미흡한 제빙기 얼음에서 <span className="text-red-600 font-black">대장균과 리스테리아균</span>이 검출되는 사례가 빈번합니다. 이는 고객의 배탈, 식중독을 유발하여 매장의 이미지에 치명적인 타격을 줄 수 있습니다.
-              </p>
-
-              <div className="bg-[#EBF5FF] rounded-2xl p-6 md:p-8 border border-blue-100">
-                <h3 className="text-[#0069D9] font-bold text-lg mb-4 md:mb-5 flex items-center gap-2 tracking-tight">
-                  제빙기 오염 자가 진단 체크리스트
-                </h3>
-                <ul className="space-y-4 md:space-y-4 mb-6 md:mb-6">
-                  {[
-                    "얼음에서 불쾌한 냄새가 난다.",
-                    "얼음이 탁하거나 투명도가 떨어진다.",
-                    "얼음에 미세한 이물감이 느껴진다.",
-                    "제빙기 내부 벽면에 물때/슬라임이 보인다.",
-                    "최근 3개월 이상 내부 점검을 하지 않았다."
-                  ].map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <div className="w-5 h-5 rounded-full border border-[#FF7E00] flex items-center justify-center shrink-0 mt-0.5 bg-white">
-                        <i className="fas fa-exclamation text-[#FF7E00] text-xs font-bold"></i>
-                      </div>
-                      <span className="text-gray-700 text-[15px] md:text-base font-medium leading-snug">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-[#DC2626] text-[15px] md:text-base font-black border-t border-blue-200 pt-4 md:pt-4 tracking-tight leading-snug">
-                  ※ 한 가지라도 해당된다면 내부 점검을 권장합니다.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Bottom Section: Promise */}
-      <section className="py-12 md:py-24 bg-[#F8FAFC]">
-        <div className="container mx-auto px-5 md:px-6 max-w-[1200px]">
-          <div className="text-center mb-10 md:mb-16">
-             <h2 className="text-xl md:text-3xl font-black text-gray-900 mb-3 md:mb-2 tracking-tight">청결한 얼음은 고객과의 약속입니다</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {/* Card 1 */}
-            <div className="bg-white p-6 md:p-10 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-4 md:gap-5 items-start hover:-translate-y-1 transition-transform duration-300">
-              <div className="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center shrink-0">
-                <i className="fas fa-check-circle text-green-500 text-2xl"></i>
-              </div>
-              <div>
-                <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2 tracking-tight">매장 위생 신뢰 유지</h3>
-                <p className="text-gray-600 text-[15px] md:text-base leading-7 md:leading-relaxed break-keep">
-                  업소용 제빙기 위생관리는 고객이 가장 먼저 체감하는 ‘얼음 품질’을 안정적으로 유지하는 데 도움이 됩니다. 정기적인 관리를 통해 식품위생법 기준을 충족하고, 불시 위생 점검에도 당당하게 대응할 수 있습니다.
-                </p>
-              </div>
-            </div>
-            
-            {/* Card 2 */}
-            <div className="bg-white p-6 md:p-10 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-4 md:gap-5 items-start hover:-translate-y-1 transition-transform duration-300">
-              <div className="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center shrink-0">
-                 <i className="fas fa-history text-green-500 text-2xl"></i>
-              </div>
-              <div>
-                <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2 tracking-tight">기기 효율·수명 관리</h3>
-                <p className="text-gray-600 text-[15px] md:text-base leading-7 md:leading-relaxed break-keep">
-                  스케일과 오염이 누적되면 제빙 효율이 떨어질 수 있어, 주기적인 내부 관리가 기기 유지에 도움이 됩니다
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+  return <figure className="hg-film">
+    <div className="hg-screen">
+      <video ref={video} playsInline controls={started} preload="none" aria-label={title}
+        onError={event => { if (event.currentTarget.error) setFailed(true) }}>
+        <source media="(max-width: 700px) and (orientation: portrait)" src="/media/hygiene-tall.mp4" type="video/mp4" />
+        <source src="/media/hygiene-wide.mp4" type="video/mp4" />
+      </video>
+      {failed ? <a className="hg-fallback" href="/media/hygiene-wide.mp4">영상 파일 직접 열기 ↗</a> :
+        !started && <button type="button" onClick={play} aria-label={title + ' 재생'}>
+          <picture>
+            <source media="(max-width: 700px) and (orientation: portrait)" srcSet="/media/hygiene-tall.webp" />
+            <img src="/media/hygiene-wide.webp" alt="" fetchPriority="high" />
+          </picture>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="white"/><path d="M26 20 Q24 19 24 22V42Q24 45 27 43L44 33Q46 32 44 30Z" fill="currentColor"/></svg>
+          <span>01:01</span>
+        </button>}
     </div>
-  );
-};
+  </figure>
+}
 
-export default Process;
+function SelfCheck() {
+  const [selected, setSelected] = useState<boolean[]>(() => checks.map(() => false))
+  const count = selected.filter(Boolean).length
+  return <div className="hg-test">
+    <div className="hg-test-head">
+      <h3>제빙기 오염 자가 진단 체크리스트</h3>
+      <button type="button" disabled={!count} onClick={() => setSelected(checks.map(() => false))}>초기화</button>
+    </div>
+    {checks.map((text, i) => <label key={text}>
+      <input type="checkbox" checked={selected[i]} onChange={() =>
+        setSelected(old => old.map((v, n) => n === i ? !v : v))} />
+      <span>{text}</span>
+    </label>)}
+    <div className="hg-result" role="status">
+      <strong>{count} / 5</strong>
+      {count ? count + '개 항목에 해당합니다. 내부 점검을 권장합니다.' : '한 가지라도 해당된다면 내부 점검을 권장합니다.'}
+    </div>
+    <div className="hg-links">
+      <Link to="/services">청소 가격 확인</Link>
+      <BookingLink service="quote">상담 신청 ↗</BookingLink>
+    </div>
+  </div>
+}
+
+function Comparison() {
+  const [position, setPosition] = useState(50)
+  return <figure>
+    <div className="compare">
+      <img loading="lazy" src="/media/hygiene-after.webp" alt="세척 후 깨끗해진 제빙기 내부 격자" />
+      <img loading="lazy" src="/media/hygiene-before.webp" alt="세척 전 격자 틈에 쌓인 오염" style={{clipPath:'inset(0 '+(100-position)+'% 0 0)'}} />
+      <span>세척 전</span><span>세척 후</span>
+      <div style={{left:position+'%'}}><b>↔</b></div>
+      <input type="range" min="0" max="100" value={position} onChange={e => setPosition(+e.target.value)}
+        aria-label="세척 전 사진 표시 비율" aria-valuetext={'세척 전 '+position+'%, 세척 후 '+(100-position)+'%'} />
+    </div>
+    <figcaption>가운데 선을 좌우로 움직여 격자 사이를 비교해 보세요.</figcaption>
+  </figure>
+}
+
+export default function Process() {
+  return <div className="hygiene">
+    <section className="hg-hero">
+      <div className="wrap hg-intro">
+        <div className="hg-title">
+          <div className="hg-eyebrow">제빙기 위생 가이드</div>
+          <h1>왜 업소용 제빙기<br/> <em>위생관리</em>가 필수일까요?</h1>
+        </div>
+        <GuideFilm />
+        <div className="hg-lead">
+          <p>얼음은 음료와 함께 직접 제공되는 만큼, 제빙기 내부 위생관리는 매장 신뢰와 직결됩니다. 영상에서 부위별로 어디를 점검하고 어떻게 세척하는지 확인해 보세요.</p>
+          <a href="#self-check">우리 매장 자가 진단
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section className="wrap blockIce">
+      <div className="hg-eyebrow">현장 사진으로 보는 오염 부위</div>
+      <h2>물이 지나고 얼음이 닿는 세 곳</h2>
+      <div className="hg-photos">
+        {parts.map(([id, name, alt, description], i) => <article key={id}>
+          <img loading="lazy" src={'/media/hygiene-'+id+'.webp'} alt={name+' 세척 전 모습, '+alt} />
+          <h3><span>0{i+1}</span>{name}</h3>
+          <p>{description}</p>
+        </article>)}
+      </div>
+    </section>
+    <section id="self-check" className="mist">
+      <div className="wrap blockIce hg-pair">
+        <div>
+          <div className="hg-eyebrow">매장 자가 점검</div>
+          <h2>우리 매장 제빙기,<br/>지금 점검이 필요할까요?</h2>
+          <p>수질과 사용량, 내부 습도에 따라 오염이 쌓이는 속도는 달라집니다. 최근 사용하면서 눈에 띈 변화를 모두 선택해 보세요.</p>
+        </div>
+        <SelfCheck />
+      </div>
+    </section>
+    <section className="wrap blockIce hg-pair hg-compare">
+      <Comparison />
+      <div>
+        <div className="hg-eyebrow">실제 세척 전후</div>
+        <h2>격자 틈에 남은 얼룩까지</h2>
+        <p>같은 현장에서 촬영한 제빙기 내부입니다. 칸과 칸이 만나는 곳에 남아 있던 물때가 세척 후 어떻게 달라졌는지 확인해 보세요.</p>
+        <p>기기 구조와 오염 상태에 맞춰 부품을 분리하고, 작은 틈은 솔로 닦습니다. 부위에 따라 고압 세척과 스팀 소독을 진행합니다.</p>
+        <Link className="hg-text-link" to="/services">9단계 세척 과정과 요금 보기 →</Link>
+      </div>
+    </section>
+    <section className="hg-care">
+      <div className="wrap blockIce hg-pair">
+        <div>
+          <div className="hg-eyebrow">제빙기 정기관리</div>
+          <h2>청결한 얼음은<br/>고객과의 약속입니다</h2>
+          <h3>매장 위생 신뢰 유지</h3>
+          <p>얼음 품질을 꾸준히 관리할 수 있도록 마지막 점검 날짜와 세척한 부위를 기록해 두세요.</p>
+          <h3>기기 효율·수명 관리</h3>
+          <p>물때와 스케일이 쌓이지 않도록 매장 사용량에 맞춰 1~3개월 간격으로 정기 방문을 신청할 수 있습니다.</p>
+          <div className="hg-links">
+            <BookingLink service="regular">정기관리 상담 ↗</BookingLink>
+            <BookingLink>청소 예약 신청 ↗</BookingLink>
+          </div>
+        </div>
+        <img loading="lazy" src="/media/hygiene-field.webp" alt="이끌림잇츠케어 기사가 대형 제빙기의 제빙판을 점검하는 현장" />
+      </div>
+    </section>
+  </div>
+}
