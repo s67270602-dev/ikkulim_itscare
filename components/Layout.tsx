@@ -310,10 +310,34 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <main className="flex-grow">{children}</main>
       <Footer />
       <nav aria-label="채팅 상담" className="chats">
-        <a href="https://pf.kakao.com/_Azgyn/chat" aria-label="카카오톡 채팅 상담" target="_blank" rel="noopener noreferrer">카카오</a>
-        <a href="https://talk.naver.com/ct/wshxnxe?frm=pblog#nafullscreen" aria-label="네이버 톡톡 상담" target="_blank" rel="noopener noreferrer">톡톡</a>
+        <a href="https://pf.kakao.com/_Azgyn/chat" aria-label="카카오톡 채팅 상담" target="_blank" rel="noopener noreferrer" title="카카오톡 상담">
+          <img src="/media/kakao-talk.png" width="54" height="54" alt="" />
+        </a>
+        <a href="https://talk.naver.com/ct/wshxnxe?frm=pblog#nafullscreen" aria-label="네이버 톡톡 상담" target="_blank" rel="noopener noreferrer" title="네이버 톡톡 상담">
+          <img src="/media/naver-talk.png" width="32" height="32" alt="" />
+        </a>
       </nav>
-      <nav aria-label="빠른 이용" className="dock"><a href="tel:15777672">전화 상담</a><Link to="/services">가격 확인</Link><BookingLink>예약 신청 ↗</BookingLink></nav>
+      <nav aria-label="빠른 이용" className="dock">
+        <a href="tel:15777672">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 3h3l2 5-2.5 2.2a16 16 0 0 0 6.3 6.3L16 14l5 2v3a2 2 0 0 1-2.2 2C10.7 20 4 13.3 3 5.2A2 2 0 0 1 5 3Z" />
+          </svg>
+          전화 상담
+        </a>
+        <Link to="/services">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5 7.5 19 12 5l4.5 14L21 5M2 11h20M3 14h18" />
+          </svg>
+          가격 확인
+        </Link>
+        <BookingLink>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3" />
+            <path d="M7.5 3v4M16.5 3v4M3 10h18M9 15.4l2 2 4-4" />
+          </svg>
+          예약 신청
+        </BookingLink>
+      </nav>
     </div>
   );
 };
