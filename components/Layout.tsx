@@ -324,11 +324,17 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           </svg>
           전화 상담
         </a>
+        <BookingLink service="quote">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-4.8A9 9 0 1 1 21 11.5Z" />
+          </svg>
+          문의하기
+        </BookingLink>
         <Link to="/services">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 5 7.5 19 12 5l4.5 14L21 5M2 11h20M3 14h18" />
           </svg>
-          가격 확인
+          가격표
         </Link>
         <BookingLink>
           <svg viewBox="0 0 24 24" aria-hidden="true">

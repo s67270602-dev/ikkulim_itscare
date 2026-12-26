@@ -3,7 +3,7 @@ import {useLocation} from 'react-router-dom'
 import pages from '../seo.json'
 
 // Only pass a public route key. Never forward any customer data, query or hash.
-export default function BookingLink({service='ice', ...props}: React.ComponentProps<'a'> & {service?: 'ice'|'regular'}) {
+export default function BookingLink({service='ice', ...props}: React.ComponentProps<'a'> & {service?: 'ice'|'regular'|'quote'}) {
   const path=useLocation().pathname.replace(/\/$/,'') || '/'
   const originPage=Object.hasOwn(pages,path) ? path.slice(1) : ''
   const params=new URLSearchParams({from:'ice'})
