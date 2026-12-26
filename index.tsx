@@ -8,8 +8,9 @@ if (!rootElement) {
   throw new Error("Could not find root element to mount to");
 }
 
-const root = ReactDOM.createRoot(rootElement);
-root.render(
+const legacy = window.location.hash.slice(1)
+if (/^\/(contact|services|process|about|qa|service-area)\/?$/.test(legacy)) window.location.replace(legacy)
+ReactDOM.hydrateRoot(rootElement,
   <React.StrictMode>
     <BrowserRouter>
       <App />

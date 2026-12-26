@@ -1,50 +1,8 @@
 import React from 'react';
-
-const PROMOTION_QUOTE_URL =
-  'https://itscare-integrated-crm-preview.vercel.app/?public=promotion&kind=ice&token=ssa27qCFaVsltw6bKqBThRzeyl88ql-Z';
-
-const pricePlans = [
-  {
-    name: '소형 제빙기',
-    detail: '50kg 이하 업소용 제빙기',
-    price: '120,000원',
-    icon: 'fa-cubes-stacked',
-  },
-  {
-    name: '호시자키·라셀',
-    detail: '50kg 이하 호시자키·라셀 제빙기',
-    price: '140,000원',
-    icon: 'fa-snowflake',
-  },
-  {
-    name: '중형 제빙기',
-    detail: '50~200kg 업소용 제빙기',
-    price: '180,000원',
-    icon: 'fa-building',
-  },
-  {
-    name: '대형 제빙기',
-    detail: '200kg 이상 업소용 제빙기',
-    price: '180,000원',
-    icon: 'fa-industry',
-  },
-];
-
-const processSteps = [
-  { number: '01', title: '기기 점검', detail: '작업 전 전원, 급수 및 정상 제빙 작동 상태를 점검합니다.', icon: 'fa-magnifying-glass' },
-  { number: '02', title: '기기 분해', detail: '상판, 전면 패널, 얼음 저장고, 급수 노즐 등을 완전 분해합니다.', icon: 'fa-screwdriver-wrench' },
-  { number: '03', title: '친환경 세제 도포', detail: '식품용 안전 친환경 전용 세제를 도포해 찌든 오염을 불립니다.', icon: 'fa-spray-can-sparkles' },
-  { number: '04', title: '디테일 세척', detail: '분해 부품과 미세 틈새의 물때·곰팡이를 수작업으로 정밀 세척합니다.', icon: 'fa-hand-sparkles' },
-  { number: '05', title: '고압 스케일링 세척', detail: '강력 수압으로 배관 내벽 석회 스케일과 침전물을 분쇄·제거합니다.', icon: 'fa-droplet' },
-  { number: '06', title: '고온 스팀 살균·소독', detail: '100°C 이상 고온 고압 스팀으로 식중독균 및 미세 세균을 살균 관리합니다.', icon: 'fa-temperature-arrow-up' },
-  { number: '07', title: '기기 조립', detail: '살균 세척이 완료된 모든 부품을 오차 없이 정밀 재조립합니다.', icon: 'fa-screwdriver-wrench' },
-  { number: '08', title: 'UV 자외선 살균·소독', detail: '저장고 내부 UV-C 살균 소독으로 2차 잔존 오염을 관리합니다.', icon: 'fa-sun' },
-  { number: '09', title: '탈빙 체크·정상 작동 확인', detail: '정수·급수 시스템과 맑고 투명한 얼음 토출 상태를 최종 검수합니다.', icon: 'fa-circle-check' },
-];
-
-const QuoteButton: React.FC<{ className?: string; label?: string }> = ({ className = '', label = '견적 문의하기' }) => (
+import {booking,regular,pricePlans,processSteps} from '../care';
+const QuoteButton: React.FC<{ className?: string; label?: string }> = ({ className = '', label = '가격 확인 및 예약' }) => (
   <a
-    href={PROMOTION_QUOTE_URL}
+    href={booking}
     className={`inline-flex items-center justify-center gap-2 rounded-xl font-black transition-all active:scale-[0.98] ${className}`}
   >
     <span>{label}</span>
@@ -68,7 +26,7 @@ const Services: React.FC = () => {
           </h1>
           <p className="mx-auto mt-3 max-w-xl break-keep text-sm font-medium leading-relaxed text-gray-600 md:mt-5 md:text-lg">
             기종과 용량별 기준 가격을 안내드립니다.<br className="hidden md:block" />
-            울산·부산·양산·김해 전 지역 업소용 제빙기 청소 전문 이끌림잇츠케어가<br className="hidden md:block" />
+            울산·부산·양산·김해 업소용 제빙기 청소 전문 이끌림잇츠케어가<br className="hidden md:block" />
             매장 환경과 제빙기 상태를 확인한 뒤 정확한 작업 범위를 상담해 드립니다.
           </p>
         </div>
@@ -112,7 +70,7 @@ const Services: React.FC = () => {
             ))}
           </div>
 
-          <QuoteButton label="내 제빙기 견적 문의하기" className="mt-4 w-full bg-[#0069D9] py-3.5 text-sm text-white shadow-lg shadow-blue-100 hover:bg-[#0057B5] sm:hidden" />
+          <QuoteButton label="제빙기 예약 신청" className="mt-4 w-full bg-[#0069D9] py-3.5 text-sm text-white shadow-lg shadow-blue-100 hover:bg-[#0057B5] sm:hidden" />
 
           <div className="mt-4 grid grid-cols-1 gap-2 md:mt-6 md:grid-cols-2 md:gap-5">
             <div className="flex items-center gap-3 rounded-xl border border-orange-200 bg-orange-50 p-3.5 md:items-start md:gap-4 md:rounded-2xl md:p-6">
@@ -126,7 +84,7 @@ const Services: React.FC = () => {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0069D9] text-sm text-white md:h-10 md:w-10 md:rounded-xl"><i className="fas fa-calendar-check" aria-hidden="true" /></span>
               <div>
                 <p className="text-xs font-black text-[#0069D9] md:text-sm">정기관리 혜택</p>
-                <p className="mt-0.5 break-keep text-sm font-bold leading-relaxed text-gray-800 md:mt-1 md:text-base">1개월~3개월 정기관리 선택 시 <span className="text-[#0069D9]">20,000원 할인</span></p>
+                <p className="mt-0.5 break-keep text-sm font-bold leading-relaxed text-gray-800 md:mt-1 md:text-base">1개월~3개월 정기관리 선택 시 <span className="text-[#0069D9]">20,000원 할인</span> · <a className="underline" href={regular}>정기관리 상담</a></p>
               </div>
             </div>
           </div>
@@ -142,7 +100,7 @@ const Services: React.FC = () => {
             <h2 className="mt-2 break-keep text-2xl font-black tracking-tight text-gray-900 md:text-4xl">가격에는 어떤 서비스가<br className="hidden lg:block" /> 포함되나요?</h2>
             <p className="mt-4 inline-flex rounded-full bg-blue-100 px-3 py-1.5 text-sm font-black text-[#0069D9]">9단계 표준 분해·살균 프로세스 (필수 순서)</p>
             <p className="mt-4 break-keep text-[15px] font-medium leading-relaxed text-gray-600 md:text-lg">울산 제빙기 청소, 부산 제빙기 청소, 양산 제빙기 청소, 김해 제빙기 청소가 필요한 매장을 대상으로 9단계 표준 순서에 따라 내부 위생 관리를 진행합니다.</p>
-            <QuoteButton label="내 제빙기 견적 문의하기" className="mt-7 bg-[#0069D9] px-6 py-3.5 text-sm text-white shadow-lg shadow-blue-200 hover:bg-[#0057B5]" />
+            <QuoteButton label="제빙기 예약 신청" className="mt-7 bg-[#0069D9] px-6 py-3.5 text-sm text-white shadow-lg shadow-blue-200 hover:bg-[#0057B5]" />
           </div>
           <div className="grid grid-cols-3 gap-2.5 md:gap-3">
             {processSteps.map((step) => (
@@ -180,9 +138,9 @@ const Services: React.FC = () => {
           <div>
             <p className="text-sm font-black text-blue-200">FREE CONSULTATION</p>
             <h2 className="mt-2 break-keep text-2xl font-black text-white md:text-3xl">제빙기 종류가 헷갈리시나요?</h2>
-            <p className="mt-2 break-keep text-sm font-medium leading-relaxed text-blue-100 md:text-base">울산·부산·양산·김해 업소용 제빙기 청소 견적이 필요하시면 사진과 매장 정보를 남겨주세요.</p>
+            <p className="mt-2 break-keep text-sm font-medium leading-relaxed text-blue-100 md:text-base">울산·부산·양산·김해 업소용 제빙기 청소 견적이 필요하시면 제품과 방문 정보를 입력해 주세요.</p>
           </div>
-          <QuoteButton label="견적 문의하기" className="w-full bg-white px-7 py-4 text-sm text-[#0069D9] shadow-lg hover:bg-blue-50 md:w-auto" />
+          <QuoteButton label="가격 확인 및 예약" className="w-full bg-white px-7 py-4 text-sm text-[#0069D9] shadow-lg hover:bg-blue-50 md:w-auto" />
         </div>
       </section>
     </div>

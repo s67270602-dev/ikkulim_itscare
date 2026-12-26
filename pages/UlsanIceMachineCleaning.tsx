@@ -60,7 +60,7 @@ const UlsanIceMachineCleaning: React.FC = () => {
       <section className="bg-[#111827] py-14 md:py-20 text-center relative overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-20">
           <img
-            src="/images/%EB%A9%94%EC%9D%B8.jpg"
+            src="/media/inside.webp"
             alt="울산 업소용 제빙기 위생 관리 배경 이미지"
             className="w-full h-full object-cover"
             loading="lazy"

@@ -43,7 +43,7 @@ const GimhaeIceMachineCleaning: React.FC = () => {
       {/* Hero */}
       <section className="bg-[#111827] py-14 md:py-20 text-center relative overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-20">
-          <img src="/images/%EB%A9%94%EC%9D%B8.jpg" alt="Background" className="w-full h-full object-cover" loading="lazy" />
+          <img src="/media/inside.webp" alt="" className="w-full h-full object-cover" loading="lazy" />
         </div>
         <div className="container mx-auto px-5 relative z-10">
           <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight break-keep">{content.h1}</h1>

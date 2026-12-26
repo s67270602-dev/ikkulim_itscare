@@ -93,7 +93,7 @@ const About: React.FC = () => {
                  />
                </div>
                <p className="text-center text-xs md:text-sm text-gray-400 mt-4 font-bold tracking-tight">
-                 ※ 부산·울산·양산·김해 전 지역 출장 가능 (일부 도서산간 제외)
+                 ※ 울산 전 지역 방문 · 부산·양산·김해는 일정 상담 후 방문
                </p>
             </div>
 
@@ -129,7 +129,7 @@ const About: React.FC = () => {
                       해운대구 / 수영구 / 남구<br/>
                       부산진구 / 동래구 / 연제구<br/>
                       금정구 / 북구 / 사상구<br/>
-                      기장군 포함 전 지역
+                      기장군 포함 방문 상담
                     </p>
                  </div>
 
@@ -140,8 +140,8 @@ const About: React.FC = () => {
                     </h3>
                     <p className="text-gray-600 text-[15px] md:text-sm leading-7 break-keep font-medium pl-6">
                       울산광역시 전 지역<br/>
-                      양산시 전 지역 (물금, 웅상 포함)<br/>
-                      김해시 전 지역
+                      양산시 방문 상담 (물금, 웅상 포함)<br/>
+                      김해시 방문 상담
                     </p>
                  </div>
                </div>

@@ -1,3 +1,4 @@
+import meta from './seo.json';
 
 import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
@@ -24,6 +25,14 @@ const ScrollToTop = () => {
     // guarantees the return value of scrollTo is never treated as cleanup
     // during a route transition.
     window.scrollTo(0, 0);
+    const path=pathname.replace(/\/$/,'') || '/';
+    const info=meta[path as keyof typeof meta];
+    if(!info) return;
+    document.title=info[0];
+    const url='https://ikkulim-itscare.vercel.app'+path;
+    document.querySelector('link[rel=canonical]')?.setAttribute('href',url);
+    for(const [key,value] of Object.entries({'description':info[1],'og:title':info[0],'og:description':info[1],'og:url':url,'twitter:title':info[0],'twitter:description':info[1]}))
+      document.querySelector('meta[name="'+key+'"],meta[property="'+key+'"]')?.setAttribute('content',value);
   }, [pathname]);
   return null;
 };

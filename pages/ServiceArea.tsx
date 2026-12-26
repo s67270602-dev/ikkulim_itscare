@@ -35,8 +35,8 @@ const ServiceArea: React.FC = () => {
       <section className="bg-[#111827] py-16 md:py-24 text-center relative overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-20">
           <img
-            src="/images/%EB%A9%94%EC%9D%B8.jpg"
-            alt="Background"
+            src="/media/inside.webp"
+            alt=""
             className="w-full h-full object-cover"
             loading="lazy"
           />
@@ -44,7 +44,7 @@ const ServiceArea: React.FC = () => {
         <div className="container mx-auto px-5 relative z-10">
           <h1 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight">서비스 지역</h1>
           <p className="text-gray-400 text-sm md:text-lg">
-            부산·울산·양산·김해 전 지역, 전문가가 직접 찾아갑니다.
+            울산 전 지역에 방문하며 부산·양산·김해는 일정을 상담한 후 방문합니다.
           </p>
         </div>
       </section>

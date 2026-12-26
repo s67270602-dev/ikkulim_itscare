@@ -1,3 +1,4 @@
+import {booking, regular} from '../care';
 
 import React, { useState } from 'react';
 
@@ -44,7 +45,7 @@ const Contact: React.FC = () => {
   };
 
   const handleFinalConnect = () => {
-    const targetUrl = 'https://pf.kakao.com/_Azgyn';
+    const targetUrl = 'https://pf.kakao.com/_Azgyn/chat';
     
     // 3. 사용자가 모달에서 버튼을 클릭했을 때 카카오톡 열기
     const newWindow = window.open(targetUrl, '_blank');
@@ -65,9 +66,9 @@ const Contact: React.FC = () => {
           <div className="text-center mb-8 md:mb-12 animate-fade-in">
             <h1 className="text-[26px] md:text-5xl font-black text-gray-900 mb-4 md:mb-6 tracking-tight break-keep leading-tight">
               업소용 제빙기 청소 간편 견적 & 예약 문의
-            </h1>
+            </h1><div className="actions justify-center mb-6"><a href={booking}>제빙기 예약 신청 ↗</a><a href={regular}>정기관리 상담 ↗</a></div>
             <p className="text-gray-500 text-[15px] md:text-lg max-w-3xl mx-auto break-keep leading-[1.6] md:leading-8 font-medium">
-              울산·부산·양산·김해 전 지역,<br className="md:block" />
+              울산 전 지역 방문 · 부산·양산·김해는 일정 상담 후 방문<br className="md:block" />
               업소용 제빙기 청소 전문가가 직접 방문하여<br className="md:block" />
               제빙기 내부 상태를 기준으로 상담 및 점검을 진행합니다.
             </p>

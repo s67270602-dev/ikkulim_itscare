@@ -1,3 +1,4 @@
+import {booking} from '../care';
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../constants';
@@ -55,7 +56,7 @@ const Header: React.FC = () => {
         <div className="hidden lg:block shrink-0">
           <a
             href="tel:1577-7672"
-            className="bg-[#FF7E00] text-white px-5 py-3 rounded-lg font-black text-sm hover:bg-[#ff8f26] transition-all flex items-center gap-3 shadow-md active:scale-95"
+            className="bg-[#0069D9] text-white px-5 py-3 rounded-lg font-black text-sm hover:bg-blue-800 transition-all flex items-center gap-3 shadow-md active:scale-95"
             aria-label="영업 종료 후 야간 작업 가능 - 전화 연결 1577-7672"
             title="영업 종료 후 야간 작업 가능 (1577-7672)"
           >
@@ -129,7 +130,7 @@ const Footer: React.FC = () => {
               이끌림잇츠케어
             </h3>
             <p className="text-xs md:text-sm leading-relaxed text-gray-500 break-keep">
-              이끌림잇츠케어는 울산·부산·양산·김해 전 지역에서 업소용 제빙기 위생 청소 서비스를 제공합니다.<br className="hidden md:block" />
+              울산 전 지역 업소용 제빙기 청소 · 부산·양산·김해는 방문 상담 후 진행합니다.<br className="hidden md:block" />
               카페, 맥주전문점, 기업체, 학교, 관공서 등에서 사용되는 제빙기 내부 상태를 기준으로 점검과 세척 중심의 위생 관리를 진행합니다.
             </p>
 
@@ -188,7 +189,7 @@ const Footer: React.FC = () => {
               <span className="text-[10px] md:text-xs font-bold text-[#0069D9] uppercase tracking-wider">Customer Center</span>
               <a href="tel:1577-7672" className="text-2xl md:text-3xl font-black text-white hover:text-[#0069D9] transition-colors tracking-tight">
                 1577-7672
-              </a>
+              </a><a className="block mt-2 text-white" href="tel:01077118950">빠른 상담 010-7711-8950</a><a className="block mt-3 text-cyan-200" href={booking}>제빙기 온라인 예약 ↗</a><div className="mt-3 flex gap-4"><a href="https://www.instagram.com/itscare.clean/">인스타그램</a><a href="https://www.youtube.com/@이끌림잇츠케어">유튜브</a></div>
             </div>
             <p className="text-xs md:text-sm text-gray-500 leading-relaxed break-keep">
               운영시간 : 09:00 - 22:00 (연중무휴)<br />
@@ -308,6 +309,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <Header />
       <main className="flex-grow">{children}</main>
       <Footer />
+      <nav aria-label="채팅 상담" className="chats">
+        <a href="https://pf.kakao.com/_Azgyn/chat" aria-label="카카오톡 채팅 상담" target="_blank" rel="noopener noreferrer">카카오</a>
+        <a href="https://talk.naver.com/ct/wshxnxe?frm=pblog#nafullscreen" aria-label="네이버 톡톡 상담" target="_blank" rel="noopener noreferrer">톡톡</a>
+      </nav>
+      <nav aria-label="빠른 이용" className="dock"><a href="tel:15777672">전화 상담</a><Link to="/services">가격 확인</Link><a href={booking}>예약 신청 ↗</a></nav>
     </div>
   );
 };
