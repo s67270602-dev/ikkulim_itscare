@@ -1,13 +1,13 @@
 import React from 'react';
-import {booking,regular,pricePlans,processSteps} from '../care';
+import BookingLink from '../components/BookingLink'
+import {pricePlans,processSteps} from '../care'
 const QuoteButton: React.FC<{ className?: string; label?: string }> = ({ className = '', label = '가격 확인 및 예약' }) => (
-  <a
-    href={booking}
+  <BookingLink
     className={`inline-flex items-center justify-center gap-2 rounded-xl font-black transition-all active:scale-[0.98] ${className}`}
   >
     <span>{label}</span>
     <i className="fas fa-arrow-right text-sm" aria-hidden="true" />
-  </a>
+  </BookingLink>
 );
 
 const Services: React.FC = () => {
@@ -84,7 +84,7 @@ const Services: React.FC = () => {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0069D9] text-sm text-white md:h-10 md:w-10 md:rounded-xl"><i className="fas fa-calendar-check" aria-hidden="true" /></span>
               <div>
                 <p className="text-xs font-black text-[#0069D9] md:text-sm">정기관리 혜택</p>
-                <p className="mt-0.5 break-keep text-sm font-bold leading-relaxed text-gray-800 md:mt-1 md:text-base">1개월~3개월 정기관리 선택 시 <span className="text-[#0069D9]">20,000원 할인</span> · <a className="underline" href={regular}>정기관리 상담</a></p>
+                <p className="mt-0.5 break-keep text-sm font-bold leading-relaxed text-gray-800 md:mt-1 md:text-base">1개월~3개월 정기관리 선택 시 <span className="text-[#0069D9]">20,000원 할인</span> · <BookingLink className="underline" service="regular">정기관리 상담</BookingLink></p>
               </div>
             </div>
           </div>

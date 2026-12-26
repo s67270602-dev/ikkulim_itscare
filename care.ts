@@ -1,5 +1,3 @@
-export const booking = 'https://itscare-clean.vercel.app/booking/ice'
-export const regular = 'https://itscare-clean.vercel.app/booking/regular'
 export const pricePlans = [
   {
     name: '소형 제빙기',

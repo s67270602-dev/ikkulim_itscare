@@ -1,6 +1,7 @@
 import React, {useState,useEffect,useRef} from 'react'
 import {Link} from 'react-router-dom'
-import {booking,regular,pricePlans,processSteps} from '../care'
+import BookingLink from '../components/BookingLink'
+import {pricePlans,processSteps} from '../care'
 
 const media='/media/'
 const work=[
@@ -29,7 +30,7 @@ function Hero(){
    <small>울산 · 업소용 제빙기 청소 전문</small>
    <h1>카페의 첫 잔은<br/>깨끗한 얼음부터.</h1>
    <p>대형 제빙기 분해 세척부터 정기관리까지<br/>매장 운영 시간에 맞춰 방문 일정을 상담합니다.</p>
-   <div className="actions"><Link to="/services">청소 가격 확인</Link><a href={booking}>온라인 예약 ↗</a></div>
+   <div className="actions"><Link to="/services">청소 가격 확인</Link><BookingLink>온라인 예약 ↗</BookingLink></div>
    <button className="pause" onClick={()=>playing?player.current?.pause():player.current?.play().catch(()=>set(false))}>{playing?'Ⅱ  영상 정지':loaded?'▶  이어보기':'▶  현장 영상 재생'}</button>
   </div>
  </section>
@@ -68,12 +69,12 @@ export default function Main(){
  <details><summary>9단계 분해 세척 과정 자세히 보기</summary>{processSteps.map(s=><p key={s.number}><strong>{s.number}　{s.title}</strong>　{s.detail}</p>)}</details>
  </section>
  <section className="mist"><div className="wrap blockIce duo align">
- <div><small>서비스 요금</small><h2>제빙기 청소 가격</h2><p>부가세 포함 기준입니다. 오후 6시 이후 야간 작업은 30,000원이 추가됩니다. 용량이 모호하면 모델명을 알려주세요.</p><div className="actions"><a href={booking}>예약 신청 ↗</a><Link to="/services">요금 상세 보기</Link></div></div>
+ <div><small>서비스 요금</small><h2>제빙기 청소 가격</h2><p>부가세 포함 기준입니다. 오후 6시 이후 야간 작업은 30,000원이 추가됩니다. 용량이 모호하면 모델명을 알려주세요.</p><div className="actions"><BookingLink>예약 신청 ↗</BookingLink><Link to="/services">요금 상세 보기</Link></div></div>
  <div className="rates">{pricePlans.map(x=><div key={x.name}><div><strong>{x.name}</strong><p>{x.detail}</p></div><b>{x.price}</b></div>)}</div>
  </div></section>
  <section className="wrap blockIce duo align"><img className="portrait" src="/media/cover.webp" loading="lazy" alt="카페에서 대형 제빙기를 분해하는 이끌림잇츠케어 기사"/>
  <div><small>제빙기 정기관리</small><h2>카페 사용량에 맞춰<br/>1~3개월마다</h2><p>얼음을 많이 쓰는 여름에는 매월, 사용량이 줄어드는 계절에는 2~3개월마다 방문하는 방식으로 조정할 수 있습니다. 위생관리를 위해 3개월을 넘기지 않도록 권장합니다.</p>
- <h3>정기관리 선택 시 20,000원 할인</h3><a href={regular}>정기관리 상담 신청 ↗</a>
+ <h3>정기관리 선택 시 20,000원 할인</h3><BookingLink service="regular">정기관리 상담 신청 ↗</BookingLink>
  <details><summary>업종별 방문 안내</summary><p>카페 · 베이커리 · 맥주 전문점<br/>얼음 사용량과 영업 종료 시간을 기준으로 야간 작업을 협의합니다.</p><p>학교 · 관공서 · 기업<br/>시설 이용 시간과 출입 절차에 맞춰 방문합니다.</p><p>호텔 · 병원<br/>장비별 사용 시간에 따라 여러 대의 작업 순서를 조율합니다.</p></details></div></section>
  {/* 4. Reviews Section */}
       <section className="py-12 md:py-24 bg-white">
@@ -129,7 +130,7 @@ export default function Main(){
       </section>
  <section className="deep"><div className="wrap blockIce"><small>방문 지역과 예약</small><h2>울산 전 지역 방문<br/>부산·양산·김해는 일정 상담 후 방문</h2>
  <p>이끌림잇츠케어는 업소용 제빙기 내부를 분해 점검하고 세척과 소독을 진행합니다. 예약 신청 후 담당자와 일정을 협의하고 확정 안내 문자를 받으면 예약이 확정됩니다.</p>
- <div className="actions"><a href={booking}>제빙기 예약 신청 ↗</a><Link to="/contact">견적 문의</Link></div>
+ <div className="actions"><BookingLink>제빙기 예약 신청 ↗</BookingLink><Link to="/contact">견적 문의</Link></div>
  <nav><Link to="/service-area">방문 가능 지역</Link><Link to="/qa">자주 묻는 질문</Link><a href="tel:15777672">1577-7672</a></nav>
  </div></section></div>
 }

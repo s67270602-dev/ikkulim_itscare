@@ -1,4 +1,4 @@
-import {booking} from '../care';
+import BookingLink from '../components/BookingLink'
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../constants';
@@ -189,7 +189,7 @@ const Footer: React.FC = () => {
               <span className="text-[10px] md:text-xs font-bold text-[#0069D9] uppercase tracking-wider">Customer Center</span>
               <a href="tel:1577-7672" className="text-2xl md:text-3xl font-black text-white hover:text-[#0069D9] transition-colors tracking-tight">
                 1577-7672
-              </a><a className="block mt-2 text-white" href="tel:01077118950">빠른 상담 010-7711-8950</a><a className="block mt-3 text-cyan-200" href={booking}>제빙기 온라인 예약 ↗</a><div className="mt-3 flex gap-4"><a href="https://www.instagram.com/itscare.clean/">인스타그램</a><a href="https://www.youtube.com/@이끌림잇츠케어">유튜브</a></div>
+              </a><a className="block mt-2 text-white" href="tel:01077118950">빠른 상담 010-7711-8950</a><BookingLink className="block mt-3 text-cyan-200">제빙기 온라인 예약 ↗</BookingLink><div className="mt-3 flex gap-4"><a href="https://www.instagram.com/itscare.clean/">인스타그램</a><a href="https://www.youtube.com/@이끌림잇츠케어">유튜브</a></div>
             </div>
             <p className="text-xs md:text-sm text-gray-500 leading-relaxed break-keep">
               운영시간 : 09:00 - 22:00 (연중무휴)<br />
@@ -313,7 +313,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         <a href="https://pf.kakao.com/_Azgyn/chat" aria-label="카카오톡 채팅 상담" target="_blank" rel="noopener noreferrer">카카오</a>
         <a href="https://talk.naver.com/ct/wshxnxe?frm=pblog#nafullscreen" aria-label="네이버 톡톡 상담" target="_blank" rel="noopener noreferrer">톡톡</a>
       </nav>
-      <nav aria-label="빠른 이용" className="dock"><a href="tel:15777672">전화 상담</a><Link to="/services">가격 확인</Link><a href={booking}>예약 신청 ↗</a></nav>
+      <nav aria-label="빠른 이용" className="dock"><a href="tel:15777672">전화 상담</a><Link to="/services">가격 확인</Link><BookingLink>예약 신청 ↗</BookingLink></nav>
     </div>
   );
 };
